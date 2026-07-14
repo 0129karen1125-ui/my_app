@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>マイ乗り換え</title>
+    <!-- スマホでアプリのように全画面表示させるための設定 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="乗り換え">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <style>
+        /* ... 先ほどと同じCSSなので省略せずにすべて貼り付けます ... */
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 400px;
+            width: 100%;
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .clock {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .date {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .route-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.2s;
+            box-sizing: border-box;
+        }
+        .route-btn:active {
+            opacity: 0.7;
+        }
+        .btn-univ { background-color: #e74c3c; } 
+        .btn-home { background-color: #3498db; } 
+        .btn-job { background-color: #2ecc71; } 
+        
+        .note {
+            font-size: 12px;
+            color: #95a5a6;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="date" id="date">YYYY年MM月DD日(曜日)</div>
+
+    <button class="route-btn btn-univ" onclick="openYahooTransit('津田沼', '水道橋')">
+        🏫 大学へ（津田沼 ➔ 水道橋）
+    </button>
+
+    <button class="route-btn btn-home" onclick="openGoogleMaps('千葉県船橋市滝台1-3-8', '津田沼駅')">
+        🏠 自宅 ➔ 津田沼駅
+    </button>
+
+    <button class="route-btn btn-job" onclick="openYahooTransit('津田沼', '船橋')">
+        💼 バイトへ（津田沼 ➔ 船橋）
+    </button>
+
+    <div class="note">
+        ※ボタンを押すと、現在の時刻で経路を検索します。
+    </div>
+</div>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        const year = now.getFullYear();
+        const month = now.getMonth() + 1;
+        const date = now.getDate();
+        const days = ['日', '月', '火', '水', '木', '金', '土'];
+        const day = days[now.getDay()];
+
+        document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+        document.getElementById('date').textContent = `${year}年${month}月${date}日(${day})`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function openYahooTransit(from, to) {
+        const url = `https://transit.yahoo.co.jp/search/result?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
+        window.open(url, '_blank');
+    }
+
+    function openGoogleMaps(from, to) {
+        const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(from)}&destination=${encodeURIComponent(to)}&travelmode=transit`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
